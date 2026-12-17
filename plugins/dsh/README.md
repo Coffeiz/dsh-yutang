@@ -6,8 +6,8 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| DeepSeek Harness | `>=0.2.2-rc.1` |
-| Node.js | `>=24 <25` |
+| DeepSeek Harness | `>=0.3.0-rc.3` |
+| Node.js | `^24.22.3 或 >=26.13.1` |
 | 安装包 | `dsh-yutang` |
 
 本插件是 DSH Bundle，不能作为独立 Node.js 应用运行。
