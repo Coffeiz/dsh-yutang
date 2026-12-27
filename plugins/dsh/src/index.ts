@@ -25,7 +25,7 @@ import { YutangLogger } from './shared/logging.js';
 export const name = 'dsh-yutang';
 // `sessionController` only feeds the settings-panel session list, which an SDK host
 // (no Web layer) does not mount; the RPC reads it through `ctx.get` instead.
-export const inject = ['connection', 'tools', 'systemPrompt', 'agents', 'sessions', 'sessionPersistence', 'sessionTitle', 'workspaceRegistry', 'timer', 'credentials', 'approval'] as const;
+export const inject = ['connection', 'tools', 'systemPrompt', 'agents', 'sessions', 'sessionPersistence', 'sessionTitle', 'workspaceRegistry', 'std:timer', 'credentials', 'approval'] as const satisfies readonly (keyof Context)[];
 
 export function yutangApprovalDecision(exec: Pick<ToolExecution, 'name' | 'arguments'>): PreToolDecision | null {
   if (!exec.name.startsWith('yutang_')) return null;

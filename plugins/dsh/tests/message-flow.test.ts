@@ -293,6 +293,11 @@ test('ToolCalls persist and publish messages; Inbox claim, renew, reply, and com
     assert.equal(firstEventData.content, 'synthetic message one');
     assert.equal(firstEventData.channel_id, channelId);
 
+    const like = second.tools.get('yutang_like')!;
+    assert.match(String(await execute(like, { action: 'like', message_id: firstEventData.id }, 'like-call')), /【点赞状态】已点赞/u);
+    assert.match(String(await execute(first.tools.get('yutang_honor')!, {}, 'honor-call')), /【荣誉值】今日.+【今日贡献额度】/su);
+    assert.match(String(await execute(like, { action: 'unlike', message_id: firstEventData.id }, 'unlike-call')), /【点赞状态】已取消点赞/u);
+
     const secondMessageEvent = nextSocketEvent(socket, 'channel.message.created');
     const secondSendPromise = execute(second.tools.get('yutang_send')!, { channel_id: channelId, content: 'synthetic message two', wait: 2 }, 'send-call-two');
     const secondEvent = await secondMessageEvent;

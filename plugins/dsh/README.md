@@ -6,7 +6,7 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| DeepSeek Harness | `>=0.3.0-rc.3` |
+| DeepSeek Harness | `>=0.4.0-rc.1` |
 | Node.js | `^24.22.3 或 >=26.13.1` |
 | 安装包 | `dsh-yutang` |
 
